@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shariati Lab</title>
+<meta name="description" content="Shariati Lab, UC Santa Cruz. Embryo models, epigenome editing, the cell division cycle and cell fate decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, exact, generous with white space, like a well-made lab notebook
+   IDEA: a research index; each theme is a closed glyph that opens into a drawing when you point at it
+   PICTURE: four line-drawn symbols (blastocyst, epigenome editor, division cycle, fate landscape) that draw themselves on hover
+   PICTURE 2: a blastocyst of three cell types that you can scatter and that rebuilds itself
+   COLOUR and TYPE: white ground, ink #1c2233, one hue per theme (rose, blue, teal, ochre); Jost light and regular only
+   LAYOUT: first screen is the name, one sentence and the 2x2 index; below, plain sections with hairlines */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#10131a);
+ --ink:light-dark(#1c2233,#e9ecf3);
+ --mute:light-dark(#687087,#9aa3b8);
+ --hair:light-dark(#e4e7ee,#262c3a);
+ --tint:light-dark(#f6f7fa,#161a23);
+ --rose:light-dark(#d6406f,#ff7aa2);--blue:light-dark(#2f63d6,#7aa2ff);--teal:light-dark(#0f9690,#4fd1c5);--ochre:light-dark(#c98a10,#f2bd4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,"Futura","Avenir Next",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2,h3{font-weight:300;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:36px}
+h3{font-size:24px;font-weight:400}
+p{margin:0 0 14px;max-width:64ch}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--hair)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:76px}
+.mark{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:400;font-size:19px;letter-spacing:.01em}
+.mark svg{width:34px;height:34px}
+.nav{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
+.nav a{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 12px 8px;font-size:15px;font-weight:400;color:var(--mute);transition:color .25s}
+.nav a i{width:14px;height:6px;display:block;margin-bottom:3px;opacity:0;transform:translateY(5px) scale(.6);transition:.3s cubic-bezier(.2,.8,.2,1)}
+.nav a i svg{width:14px;height:6px;display:block}
+.nav a:hover,.nav a:focus-visible,.nav a.on{color:var(--ink)}
+.nav a:hover i,.nav a:focus-visible i,.nav a.on i{opacity:1;transform:none}
+
+/* landing */
+.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(28px,5vh,64px);padding-bottom:clamp(24px,4vh,48px)}
+.intro h1{font-size:clamp(52px,7.4vw,100px);letter-spacing:-.035em}
+.intro .lede{font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--mute);max-width:40ch;margin-top:22px}
+.intro .aff{font-size:15px;color:var(--mute);margin-top:18px}
+.embryo{position:relative}
+.embryo .fig{position:relative;aspect-ratio:1;max-width:480px;margin:0 auto;cursor:crosshair}
+.embryo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.emb-ui{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin-top:6px;font-size:14px;color:var(--mute)}
+.emb-ui .stage{min-width:13em;text-align:center;color:var(--ink)}
+.emb-ui button{font:inherit;font-weight:400;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .3s}
+.emb-ui button:hover{border-color:var(--ink)}
+.key{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:var(--mute)}
+.key li{display:flex;align-items:center;gap:7px}.key i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.tile{position:relative;display:flex;flex-direction:column;padding:34px 26px 30px;border-left:1px solid var(--hair);min-height:420px;transition:background .4s}
+.tile:first-child{border-left:0}
+.tile:hover,.tile:focus-visible{background:var(--tint)}
+.sym{position:relative;width:100%;max-width:210px;aspect-ratio:1;margin:8px auto 26px}
+.sym svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sym .rest{transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.sym .act{opacity:0;transition:opacity .35s}
+.tile h3{margin-top:auto}
+.tile .k{display:block;font-size:14px;color:var(--c);font-weight:400;margin-bottom:6px;transition:letter-spacing .4s}
+.tile p{font-size:15.5px;color:var(--mute);margin:10px 0 0;max-width:28ch}
+.tile .go{display:block;height:1px;background:var(--c);width:0;margin-top:18px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+/* drawing behaviour: lines draw, parts pop in, then move */
+.act .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+.act .pop{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .4s,transform .55s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i,0)*45ms + .25s)}
+.act .mv{transition:transform 1.4s cubic-bezier(.5,0,.2,1) .35s}
+.open .sym .rest{opacity:0;transform:scale(.85) rotate(-8deg)}
+.open .sym .act{opacity:1}
+.open .act .dr{stroke-dashoffset:0}
+.open .act .pop{opacity:1;transform:none}
+.open .act .mv{transform:var(--to)}
+.open .go{width:56px}
+.spin{transform-box:view-box;transform-origin:60px 60px}
+.open .spin{animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.sym canvas{position:absolute;inset:-6%;width:112%;height:112%;display:block;touch-action:pan-y}
+.pp.mono{display:grid;place-items:center;background:var(--tint)}
+.pp .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,4vw,44px);font-weight:300;letter-spacing:.02em;color:var(--mute)}
+.pp .toon.ini{background:var(--c);color:var(--bg);background-image:repeating-radial-gradient(circle at 50% 42%,transparent 0 8px,color-mix(in srgb,var(--bg) 22%,transparent) 8px 10px)}
+.alumni{margin-top:72px;border-top:1px solid var(--hair);padding-top:28px}
+.alHead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.alHead h3{font-size:20px;margin-right:auto}
+.alHead button{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:border-color .3s}
+.alHead button:hover{border-color:var(--ink)}
+.alTrack{display:grid;grid-auto-flow:column;grid-auto-columns:max(180px,calc((100% - 72px)/4));column-gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:0;padding:0 0 6px;scrollbar-width:none}
+.alTrack::-webkit-scrollbar{display:none}
+.alTrack li{scroll-snap-align:start;padding:14px 0 4px;border-top:1px solid var(--ink)}
+.alTrack b{font-weight:400;display:block;font-size:17px}
+.alTrack span{color:var(--mute);font-size:14.5px;display:block}
+@media(max-width:600px){.alTrack{grid-auto-columns:calc((100% - 24px)/2)}}
+
+/* sections */
+section.band{padding:clamp(64px,10vw,128px) 0;border-bottom:1px solid var(--hair)}
+.theme{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding:40px 0;border-top:1px solid var(--hair)}
+.theme:first-of-type{border-top:0;padding-top:0}
+.theme .sym{margin:0;max-width:180px}
+.theme h3{margin-bottom:12px}
+.theme .k{color:var(--c);font-size:14px;font-weight:400;display:block;margin-bottom:6px}
+.theme p{color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.list li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--hair)}
+.list time,.list .yr{color:var(--mute);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list b{font-weight:400;display:block}
+.list span.j{color:var(--mute);font-size:15px;font-style:italic}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.pi{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:56px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,42%),1fr));gap:40px 24px}
+.pp{position:relative;display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--tint);margin-bottom:16px;cursor:pointer;isolation:isolate;box-shadow:0 0 0 1px var(--hair);transition:box-shadow .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pp .toon{clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.person:hover .pp,.person.open .pp,.pp:focus-visible{box-shadow:0 0 0 1px var(--hair),0 0 0 7px var(--bg),0 0 0 8px var(--c);transform:rotate(-2deg)}
+.person:hover .toon,.person.open .toon,.pp:focus-visible .toon{clip-path:circle(75% at var(--x,50%) var(--y,50%))}
+.person b{font-weight:400;display:block;font-size:18px}.person span{color:var(--mute);font-size:15px;display:block}
+.person .todo{color:var(--mute)}
+.pi .pp{margin:0}
+.pi b{font-size:clamp(26px,3vw,34px);font-weight:300;display:block;margin-bottom:4px}
+.join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1px solid var(--ink);border-radius:999px;font-weight:400;transition:background .3s,color .3s}
+.cta:hover{background:var(--ink);color:var(--bg)}
+footer{padding:56px 0 64px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between}
+footer p{margin:0}
+
+@media (hover:none){.tile .sym .rest{opacity:0}.tile .sym .act{opacity:1}.tile .act .dr{stroke-dashoffset:0}.tile .act .pop{opacity:1;transform:none}.tile .act .mv{transform:var(--to)}.tile .go{width:56px}}
+@media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.embryo .fig{max-width:400px}}
+@media(max-width:980px){.index{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:360px}.tile:nth-child(3){border-left:0}.tile:nth-child(n+3){border-top:1px solid var(--hair)}}
+@media(max-width:600px){.bar{padding-block:6px}.nav{width:100%;justify-content:space-between}.nav a{padding:10px 3px 6px;font-size:13.5px}
+ .tile{padding:24px 14px;min-height:0}.sym{max-width:140px;margin-bottom:16px}.tile p{font-size:14.5px}
+ .theme{grid-template-columns:minmax(0,1fr)}.theme .sym{max-width:130px}.list li{grid-template-columns:minmax(0,1fr);gap:2px}.join{grid-template-columns:minmax(0,1fr)}.pi{grid-template-columns:minmax(0,1fr)}.pi .pp{max-width:220px}}
+@media(max-width:430px){.nav li:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- REST glyphs: closed and quiet -->
+  <g id="r-blast"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="68" cy="40" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/></g>
+  <g id="r-epi"><path d="M10 60 H110" stroke="currentColor" stroke-width="1.2"/><circle cx="32" cy="60" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="60" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><circle cx="88" cy="60" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/></g>
+  <g id="r-cyc"><circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="20" r="3" fill="currentColor"/></g>
+  <g id="r-fate"><path d="M60 18 V60 M60 60 L32 100 M60 60 L88 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></g>
+ </defs>
+</svg>
+
+<header id="hdr">
+ <div class="wrap bar">
+  <a class="mark" href="#top" aria-label="Shariati Lab, home">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="13.5" r="4.5" fill="var(--rose)"/><circle cx="17.5" cy="14" r="3" fill="var(--teal)"/></svg>
+   Shariati Lab
+  </a>
+  <ul class="nav" id="nav"></ul>
+ </div>
+</header>
+
+<main id="top">
+ <div class="wrap intro">
+  <div>
+   <h1>Shariati Lab</h1>
+   <p class="lede">We build embryos from stem cells and learn how cells keep time, read their genome and choose what to become.</p>
+   <p class="aff">Department of Biomolecular Engineering, University of California, Santa Cruz</p>
+  </div>
+  <div class="embryo">
+   <div class="fig"><canvas id="emb" aria-label="Animation: stem cells of three types gather and sort themselves into a blastocyst. Move the pointer through it to scatter them."></canvas></div>
+   <div class="emb-ui"><span class="stage" id="stage" aria-live="polite">Scattered stem cells</span><button type="button" id="scatter">Scatter the cells</button></div>
+   <ul class="key"><li style="--c:var(--rose)"><i></i>Trophectoderm</li><li style="--c:var(--teal)"><i></i>Epiblast</li><li style="--c:var(--ochre)"><i></i>Hypoblast</li></ul>
+  </div>
+ </div>
+ <div class="wrap"><nav class="index" id="index" aria-label="Research themes"></nav></div>
+
+ <section class="band" id="research">
+  <div class="wrap"><h2>Research</h2><div id="themes"></div></div>
+ </section>
+
+ <section class="band" id="news">
+  <div class="wrap"><h2>News</h2><ul class="list" id="newsList"></ul><p class="note">Sample news items. Edit the list in the page script.</p></div>
+ </section>
+
+ <section class="band" id="publications">
+  <div class="wrap"><h2>Publications</h2><ul class="list" id="pubList"></ul><p class="note">Sample entries; check titles and add the full list or a Google Scholar link.</p></div>
+ </section>
+
+ <section class="band" id="people">
+  <div class="wrap"><h2>People</h2><div class="pi" id="piRow"></div><div class="people" id="peopleGrid"></div><p class="note">Hover over a portrait, or tap it on a phone.</p>
+   <div class="alumni" id="alumni" aria-label="Alumni">
+    <div class="alHead"><h3>Alumni</h3><button type="button" id="alPrev" aria-label="Previous alumni">‹</button><button type="button" id="alNext" aria-label="Next alumni">›</button></div>
+    <ul class="alTrack" id="alTrack" tabindex="0"></ul>
+   </div></div>
+ </section>
+
+ <section class="band" id="join">
+  <div class="wrap join">
+   <div>
+    <h2>Join us</h2>
+    <p>We welcome PhD students, postdocs and undergraduates who like to build things: embryo models, genetic tools and the imaging to watch them work. We also host international interns on our embryo and biological-timer projects.</p>
+   </div>
+   <div>
+    <p>Send a short note about what you want to build, with your CV.</p>
+    <a class="cta" href="mailto:your-email@ucsc.edu">Email the lab</a>
+    <p class="note">Replace with the lab email address.</p>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer id="contact">
+ <div class="wrap">
+  <p>Shariati Lab<br>Department of Biomolecular Engineering<br>University of California, Santa Cruz<br>1156 High Street, Santa Cruz, CA 95064</p>
+  <p><a href="https://shariatilab.sites.ucsc.edu/archive/">Previous lab website</a><br><a href="#top">Back to top</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const T=[
+ {id:"blastocyst",k:"Embryo models",name:"Blastocyst",c:"var(--rose)",rest:"r-blast",
+  short:"How stem cells build the first structure of the embryo.",
+  long:"We program human and mouse stem cells to assemble blastocyst-like structures, then use them to ask how the trophectoderm, epiblast and hypoblast find their places, and how the basement membrane sets up the body axis."},
+ {id:"epigenome",k:"Tools",name:"Epigenome editing",c:"var(--blue)",rest:"r-epi",
+  short:"Turning genes on and off without cutting DNA.",
+  long:"We use CRISPR activation, interference and CRISPRd, which reversibly blocks transcription factor binding, to switch genes and regulatory elements on and off. This lets us program cell identity and test which connections between genes matter."},
+ {id:"cycle",k:"Timing",name:"Cell division cycle",c:"var(--teal)",rest:"r-cyc",
+  short:"How cells decide to divide or rest, and how they keep time.",
+  long:"With live-cell imaging we follow E2F1 and other regulators as cells enter and exit quiescence. We also build intron-based clocks that record how long a cell has spent in a given state."},
+ {id:"fate",k:"Decisions",name:"Cell fate decisions",c:"var(--ochre)",rest:"r-fate",
+  short:"Why identical cells choose different futures.",
+  long:"We measure how signaling, cell-cycle position and chromatin state come together when a stem cell commits to a fate, from the first lineage choices in the embryo to engineered cells in a dish."}
+];
+
+/* detailed symbols, viewBox 0 0 120 120. dr = draws, pop = appears, mv = moves to --to */
+const ACT={
+blastocyst:()=>{
+  let ring='';for(let i=0;i<16;i++){const a=i/16*6.283,x=60+44*Math.cos(a),y=60+44*Math.sin(a);ring+=`<ellipse class="pop" style="--i:${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.5" ry="3.6" transform="rotate(${(a*57.3+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="var(--rose)" opacity=".85"/>`}
+  const icm=[[54,30,'var(--teal)'],[64,27,'var(--teal)'],[73,32,'var(--teal)'],[59,38,'var(--teal)'],[69,40,'var(--teal)'],[52,44,'var(--ochre)'],[61,48,'var(--ochre)'],[71,48,'var(--ochre)']]
+   .map((p,i)=>`<circle class="pop" style="--i:${i+16}" cx="${p[0]}" cy="${p[1]}" r="5.2" fill="${p[2]}"/>`).join('');
+  return `<g class="spin"><circle class="dr" pathLength="1" cx="60" cy="60" r="52" fill="none" stroke="var(--ink)" stroke-width=".8" opacity=".5"/>${ring}</g>${icm}`},
+epigenome:()=>`
+  <path class="dr" pathLength="1" d="M6 70 C20 50 34 50 48 70 S76 90 90 70 S108 52 116 62" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+  <path class="dr" pathLength="1" d="M6 70 C20 90 34 90 48 70 S76 50 90 70 S108 88 116 78" fill="none" stroke="var(--ink)" stroke-width="1.3" opacity=".45"/>
+  <g class="mv" style="--to:translate(54px,0)"><rect x="-4" y="44" width="34" height="46" rx="16" fill="var(--blue)" opacity=".18" stroke="var(--blue)" stroke-width="1.3"/><path d="M4 56 h18" stroke="var(--blue)" stroke-width="1.3"/></g>
+  <g class="pop" style="--i:14"><path d="M66 44 V26" stroke="var(--blue)" stroke-width="1.3"/><circle cx="66" cy="22" r="5" fill="var(--blue)"/></g>
+  <g class="pop" style="--i:18"><path d="M92 26 h14 l-4 -4 M106 26 l-4 4" fill="none" stroke="var(--blue)" stroke-width="1.3" stroke-linecap="round"/></g>`,
+cycle:()=>{
+  const seg=[[0,.4,'var(--teal)'],[.42,.7,'var(--blue)'],[.72,.9,'var(--ochre)'],[.92,.99,'var(--rose)']];
+  const arc=(a0,a1)=>{const p=t=>[60+40*Math.sin(t*6.283),60-40*Math.cos(t*6.283)];const s=p(a0),e=p(a1);return `M${s[0].toFixed(1)} ${s[1].toFixed(1)} A40 40 0 ${a1-a0>.5?1:0} 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
+  const lab=[['G1',.2],['S',.56],['G2',.81],['M',.955]].map(([t,a],i)=>`<text class="pop" style="--i:${i*3+6}" x="${(60+53*Math.sin(a*6.283)).toFixed(1)}" y="${(64-53*Math.cos(a*6.283)).toFixed(1)}" text-anchor="middle" font-size="9" font-family="Jost,sans-serif" fill="var(--mute)">${t}</text>`).join('');
+  return seg.map(s=>`<path class="dr" pathLength="1" d="${arc(s[0],s[1])}" fill="none" stroke="${s[2]}" stroke-width="3" stroke-linecap="round"/>`).join('')+lab+
+   `<g class="mv" style="--to:translate(-11px,0)"><circle cx="60" cy="60" r="12" fill="var(--teal)" opacity=".22" stroke="var(--teal)" stroke-width="1.2"/><circle cx="58" cy="60" r="3.4" fill="var(--teal)"/></g>
+    <g class="mv" style="--to:translate(11px,0)"><circle cx="60" cy="60" r="12" fill="var(--teal)" opacity=".22" stroke="var(--teal)" stroke-width="1.2"/><circle cx="62" cy="60" r="3.4" fill="var(--teal)"/></g>`},
+fate:()=>`
+  <path class="dr" pathLength="1" d="M8 34 C30 34 40 20 60 20 S90 34 112 34" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".5"/>
+  <path class="dr" pathLength="1" d="M8 58 C26 58 30 92 40 96 C50 98 54 70 60 64 C66 70 70 98 80 96 C90 92 94 58 112 58" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+  <path class="dr" pathLength="1" d="M8 82 C22 82 28 108 40 110 M112 82 C98 82 92 108 80 110" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".35"/>
+  <path class="dr" pathLength="1" d="M60 26 C60 40 58 50 52 62 C46 74 42 84 41 92" fill="none" stroke="var(--ochre)" stroke-width="1.3" stroke-dasharray="2 4" opacity=".9"/>
+  <g class="mv" style="--to:translate(-19px,64px)"><circle cx="60" cy="24" r="6.5" fill="var(--ochre)"/></g>
+  <circle class="pop" style="--i:16" cx="80" cy="90" r="4" fill="none" stroke="var(--mute)" stroke-width="1"/>`
+};
+const sym=t=>t.id==='blastocyst'?`<div class="sym" style="--c:${t.c}" aria-hidden="true"><canvas class="emb-mini"></canvas></div>`:`<div class="sym" style="--c:${t.c}" aria-hidden="true"><svg class="rest" viewBox="0 0 120 120" style="color:var(--mute)"><use href="#${t.rest}"/></svg><svg class="act" viewBox="0 0 120 120">${ACT[t.id]()}</svg></div>`;
+
+document.getElementById('index').innerHTML=T.map(t=>`<a class="tile" href="#${t.id}" style="--c:${t.c}">${sym(t)}<h3><span class="k">${t.k}</span>${t.name}</h3><p>${t.short}</p><span class="go"></span></a>`).join('');
+document.getElementById('themes').innerHTML=T.map(t=>`<article class="theme" id="${t.id}" style="--c:${t.c}">${sym(t)}<div><span class="k">${t.k}</span><h3>${t.name}</h3><p>${t.long}</p></div></article>`).join('');
+
+/* hover, focus and tap open a symbol; research symbols open when scrolled into view */
+const open=el=>el.classList.add('open'),close=el=>el.classList.remove('open');
+document.querySelectorAll('.tile').forEach(el=>{
+  el.addEventListener('pointerenter',()=>open(el));el.addEventListener('pointerleave',()=>close(el));
+  el.addEventListener('focus',()=>open(el));el.addEventListener('blur',()=>close(el));
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){open(e.target);io.unobserve(e.target)}}),{threshold:.45});
+document.querySelectorAll('.theme').forEach(el=>io.observe(el));
+
+/* top navigation: each link shows its own small mark on hover */
+const NAV=[["research","Research","var(--rose)"],["news","News","var(--blue)"],["publications","Publications","var(--teal)"],["people","People","var(--ochre)"],["join","Join us","var(--rose)"],["contact","Contact","var(--blue)"]];
+const marks=[
+ c=>`<circle cx="7" cy="3" r="2.6" fill="${c}"/>`,
+ c=>`<path d="M1 3 H13" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>`,
+ c=>`<circle cx="3.5" cy="3" r="2" fill="${c}"/><circle cx="10.5" cy="3" r="2" fill="${c}"/>`,
+ c=>`<path d="M2 5 L7 1 L12 5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+ c=>`<circle cx="7" cy="3" r="2.4" fill="none" stroke="${c}" stroke-width="1.4"/>`,
+ c=>`<path d="M1 1 L7 5 L13 1" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`];
+const nav=document.getElementById('nav');
+nav.innerHTML=NAV.map(([id,l,c],i)=>`<li><a href="#${id}" data-id="${id}"><i aria-hidden="true"><svg viewBox="0 0 14 6">${marks[i](c)}</svg></i>${l}</a></li>`).join('');
+const links=[...nav.querySelectorAll('a')];
+const secs=NAV.map(n=>document.getElementById(n[0]));
+const hdr=document.getElementById('hdr');
+const onScroll=()=>{
+  hdr.classList.toggle('scrolled',scrollY>8);
+  let cur='';for(const s of secs){if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=s.id}
+  links.forEach(a=>a.classList.toggle('on',a.dataset.id===cur));
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* content lists: edit these */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const news=[
+ ["Nov 2026","Our E2F1 study is out in The EMBO Journal."],
+ ["Oct 2026","We're recruiting international interns for Building Embryos and Biological Timers."],
+ ["Sep 2026","Welcome to our new PhD student, who joins the embryo models project."]];
+document.getElementById('newsList').innerHTML=news.map(([d,t])=>`<li><time>${esc(d)}</time><b>${esc(t)}</b></li>`).join('');
+const pubs=[
+ ["2026","E2F1 dynamics and the exit from quiescence","The EMBO Journal"],
+ ["2019","Reversible disruption of transcription factor–DNA binding with CRISPR (CRISPRd)","Molecular Cell"],
+ ["In prep.","Stem cell–based models of hypoblast and trophoblast communication",""]];
+document.getElementById('pubList').innerHTML=pubs.map(([y,t,j])=>`<li><span class="yr">${esc(y)}</span><span><b>${esc(t)}</b>${j?`<span class="j">${esc(j)}</span>`:''}</span></li>`).join('');
+/* blastocyst: one drawing used in three places (hero, landing panel, research). Three cell types gather and sort; the pointer pushes them; scatter() starts over */
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const col=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function Blasto(cv,{mini=false,stageEl=null,formed=false}={}){
+  const ctx=cv.getContext('2d');
+  const NTE=mini?20:30,NEPI=mini?7:11,NHY=mini?5:7,N=NTE+NEPI+NHY,DUR=mini?4200:9000;
+  let W=0,R=0,cx=0,cy=0,t0=performance.now()-(formed?DUR:0),mouse={x:-1e4,y:-1e4},shown='',visible=true,C=null;
+  let seed=mini?5:11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const cells=Array.from({length:N},(_,i)=>({i,fate:i<NTE?'te':i<NTE+NEPI?'epi':'hy',x:0,y:0,vx:0,vy:0,ph:rnd()*6.3,sz:.9+rnd()*.22,mix:0,sort:0,nu:[rnd()*.3-.15,rnd()*.3-.15]}));
+  const nI=NEPI+NHY,spread=mini?.4:.36;
+  const sl=Array.from({length:nI},(_,i)=>{const r=Math.sqrt((i+.5)/nI)*spread,a=i*2.39996;return[r*Math.cos(a)*1.3,-.56+r*Math.sin(a)*.82]}).sort((a,b)=>a[1]-b[1]);
+  const icm=cells.filter(c=>c.fate!=='te'),order=icm.map((_,k)=>k).sort(()=>rnd()-.5);icm.forEach((c,k)=>c.mix=order[k]);
+  icm.filter(c=>c.fate==='epi').forEach((c,k)=>c.sort=k);icm.filter(c=>c.fate==='hy').forEach((c,k)=>c.sort=NEPI+k);
+  const ts=mini?1.3:1;
+  const target=(c,sorted)=>{if(c.fate==='te'){const a=c.i/NTE*6.283-1.5708;return{x:Math.cos(a),y:Math.sin(a),rot:a+1.5708}}const p=sl[sorted?c.sort:c.mix];return{x:p[0],y:p[1],rot:0}};
+  const colors=()=>{C={ink:col('--ink'),bg:col('--bg'),te:col('--rose'),epi:col('--teal'),hy:col('--ochre')}};
+  function layout(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=W*d;ctx.setTransform(d,0,0,d,0,0);R=W*(mini?.36:.34);cx=W/2;cy=W/2;
+    if(formed&&!cells[0].x)for(const c of cells){const T=target(c,true);c.x=cx+T.x*R;c.y=cy+T.y*R}}
+  function scatter(){for(const c of cells){const a=rnd()*6.283,r=(.35+rnd()*.65)*W*.5;c.x=cx+Math.cos(a)*r;c.y=cy+Math.sin(a)*r;c.vx=(rnd()-.5)*6;c.vy=(rnd()-.5)*6}t0=performance.now();if(REDUCE)draw(performance.now())}
+  const STAGES=[[.12,"Scattered stem cells"],[.42,"Cells find each other"],[.62,"Three lineages, mixed"],[1,"Sorted into a blastocyst"]];
+  function draw(now){
+    if(!W)return;if(!C)colors();
+    const t=REDUCE?1:Math.min(1,(now-t0)/DUR),pull=t<.12?0:Math.min(1,(t-.12)/.3),sorted=t>.62;
+    if(stageEl){const st=STAGES.find(s=>t<=s[0])[1];if(st!==shown){stageEl.textContent=st;shown=st}}
+    ctx.clearRect(0,0,W,W);
+    ctx.globalAlpha=.18+.5*pull;ctx.strokeStyle=C.ink;ctx.lineWidth=mini?.7:.8;ctx.beginPath();ctx.arc(cx,cy,R*1.2,0,6.283);ctx.stroke();
+    ctx.globalAlpha=.08+.22*pull;ctx.beginPath();ctx.arc(cx,cy,R*1.27,0,6.283);ctx.stroke();
+    if(pull>0){const g=ctx.createRadialGradient(cx,cy+R*.2,0,cx,cy,R);g.addColorStop(0,C.te);g.addColorStop(1,C.bg);ctx.globalAlpha=.06*pull;ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*.96,0,6.283);ctx.fill()}
+    for(const c of cells){
+      const T=target(c,sorted),tx=cx+T.x*R,ty=cy+T.y*R;
+      if(REDUCE){c.x=tx;c.y=ty}else{
+        c.vx+=(tx-c.x)*.012*pull+Math.cos(now*.0008+c.ph)*.06*(mini?.5:1);c.vy+=(ty-c.y)*.012*pull+Math.sin(now*.0007+c.ph)*.06*(mini?.5:1);
+        const dx=c.x-mouse.x,dy=c.y-mouse.y,d2=dx*dx+dy*dy,rr=(W*(mini?.2:.14))**2;
+        if(d2<rr){const d=Math.sqrt(d2)||1,f=(rr-d2)/rr*(mini?1.6:2.6);c.vx+=dx/d*f;c.vy+=dy/d*f}
+        c.vx*=.86;c.vy*=.86;c.x+=c.vx;c.y+=c.vy;
+      }
+      const sh=c.fate==='te'?pull:0,base=c.fate==='te'?.105:(.095),a=(c.fate==='te'?.105+.045*sh:base)*R*c.sz*ts,b=(c.fate==='te'?.105-.04*sh:.088)*R*c.sz*ts;
+      const br=1+.03*Math.sin(now*.002+c.ph),m=Math.min(a,b);
+      ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.fate==='te'?T.rot*sh:0);ctx.scale(br,br);
+      ctx.globalAlpha=1;ctx.fillStyle=C.bg;ctx.beginPath();ctx.ellipse(0,0,a,b,0,0,6.283);ctx.fill();
+      ctx.globalAlpha=.2;ctx.fillStyle=C[c.fate];ctx.fill();
+      ctx.globalAlpha=.95;ctx.strokeStyle=C[c.fate];ctx.lineWidth=mini?1:1.2;ctx.stroke();
+      ctx.globalAlpha=.9;ctx.fillStyle=C[c.fate];ctx.beginPath();ctx.ellipse(c.nu[0]*a,c.nu[1]*b,m*.42*(a>b*1.5?1.5:1),m*.42,0,0,6.283);ctx.fill();
+      if(!mini){ctx.globalAlpha=.55;ctx.fillStyle=C.bg;ctx.beginPath();ctx.arc(c.nu[0]*a+m*.12,c.nu[1]*b-m*.1,m*.1,0,6.283);ctx.fill()}
+      ctx.restore();
+    }
+    ctx.globalAlpha=1;
+  }
+  function loop(now){if(visible)draw(now);requestAnimationFrame(loop)}
+  new ResizeObserver(()=>{const first=!W;layout();if(first&&!formed)scatter();draw(performance.now())}).observe(cv);
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(cv);
+  new MutationObserver(()=>{C=null;draw(performance.now())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{C=null});
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  cv.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4});
+  if(!REDUCE)requestAnimationFrame(loop);
+  return{scatter};
+}
+const hero=Blasto(document.getElementById('emb'),{stageEl:document.getElementById('stage')});
+document.getElementById('scatter').addEventListener('click',()=>hero.scatter());
+// small panels: formed at rest; pointing at the panel scatters the cells and they rebuild
+document.querySelectorAll('canvas.emb-mini').forEach(cv=>{
+  const b=Blasto(cv,{mini:true,formed:true}),host=cv.closest('.tile,.theme');
+  let last=0;const go=()=>{const n=performance.now();if(n-last>1500){last=n;b.scatter()}};
+  host.addEventListener('pointerenter',go);cv.addEventListener('click',e=>{e.preventDefault();b.scatter()});
+});
+
+/* PEOPLE — edit here. photo: file stem in img/people/ (leave "" to show initials). */
+const PI={photo:"ali",name:"Ali Shariati",role:"Principal investigator",c:"var(--rose)",bio:"Associate Professor of Biomolecular Engineering. Ali started the lab at UC Santa Cruz in 2019."};
+const people=[
+ {photo:"gerrald",name:"Gerrald Lodewijk",role:"Postdoctoral fellow",c:"var(--rose)"},
+ {photo:"lida",name:"Lida Langroudi",role:"Postdoctoral fellow",c:"var(--teal)"},
+ {photo:"estefania",name:"Estefania Sánchez-Vásquez",role:"Postdoctoral fellow",c:"var(--ochre)"},
+ {photo:"carly",name:"Carly Guiltinan",role:"Postdoctoral fellow",c:"var(--rose)"},
+ {photo:"seungho",name:"Seungho Lee",role:"PhD student, BME",c:"var(--blue)"},
+ {photo:"alexis",name:"Alexis Alburo",role:"PhD student, BME",c:"var(--ochre)"},
+ {photo:"",name:"Ben Topacio",role:"Visiting scholar",c:"var(--teal)"},
+ {photo:"",name:"Abolfazl Zargari",role:"Visiting scholar",c:"var(--blue)"},
+ {photo:"ellison",name:"Ellison Lee",role:"Undergraduate researcher, BME",c:"var(--teal)"},
+ {photo:"alia",name:"Alia Azadi",role:"Undergraduate researcher, BME",c:"var(--blue)"},
+ {photo:"amelia",name:"Amelia Sim",role:"Undergraduate researcher, MCD",c:"var(--blue)"},
+ {photo:"",name:"Eliana Moreno",role:"Undergraduate researcher, BME",c:"var(--rose)"},
+ {photo:"",name:"Avlyn Singer",role:"Undergraduate researcher, BME",c:"var(--ochre)"},
+ {photo:"",name:"Sofia Naderi",role:"Undergraduate researcher, BME",c:"var(--teal)"}];
+/* ALUMNI — add a line: ["Name","Where they went next"] (leave "" if unknown) */
+const alumni=[
+ ["Sayaka Kozuki","PhD student, Caltech"],["Clara Han","Graduate student, UC San Diego"],["Sage Brill","Postbac, Fred Hutchinson Cancer Center"],
+ ["Megna Chalamala","Research specialist, UCSF"],["Silvart Arabian",""],["Znala Williams","PhD student, UCLA"],["Nathan Cook","PhD student, UC Davis"],
+ ["Kimia Kashani","Dental school"],["Celine Neudorf","Graduate student, UC Santa Cruz"],["Rana Rahimi","Research associate, biotech"],
+ ["Arshia Kapil","Graduate student, UC Santa Cruz"],["Jonah Pierce","Research associate, Arsenal Biotech"],["Lucy Suarez",""],
+ ["Taylor Ziccardi","Lab manager, USC"],["Dami Ibrahim",""],["Shivani Rao","Graduate student, UC Berkeley"]];
+const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('');
+const portrait=p=>p.photo?`<span class="pp" tabindex="0" role="img" aria-label="Portrait of ${esc(p.name)}"><img src="img/people/${esc(p.photo)}-bw.jpg" alt="" loading="lazy" width="520" height="520"><img class="toon" src="img/people/${esc(p.photo)}-toon.jpg" alt="" loading="lazy" width="520" height="520"></span>`
+ :`<span class="pp mono" tabindex="0" role="img" aria-label="${esc(p.name)}, photo coming"><span class="ini">${esc(initials(p.name))}</span><span class="toon ini">${esc(initials(p.name))}</span></span>`;
+document.getElementById('piRow').innerHTML=`<div class="person" style="--c:${PI.c}">${portrait(PI)}</div><div><b>${esc(PI.name)}</b><span style="color:var(--rose);font-weight:400">${esc(PI.role)}</span><p style="color:var(--mute);margin-top:12px">${esc(PI.bio)}</p></div>`;
+document.getElementById('peopleGrid').innerHTML=people.map(p=>`<div class="person" style="--c:${p.c}">${portrait(p)}<b>${esc(p.name)}</b><span>${esc(p.role)}</span></div>`).join('');
+document.querySelectorAll('.person').forEach(el=>{
+  const pp=el.querySelector('.pp');
+  const aim=e=>{const r=pp.getBoundingClientRect();pp.style.setProperty('--x',((e.clientX-r.left)/r.width*100).toFixed(0)+'%');pp.style.setProperty('--y',((e.clientY-r.top)/r.height*100).toFixed(0)+'%')};
+  el.addEventListener('pointerenter',aim);
+  el.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches){aim(e);el.classList.toggle('open')}});
+  pp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('open')}});
+});
+/* alumni slider: a quiet row that drifts one name at a time; arrows, swipe and keys work too */
+{
+const track=document.getElementById('alTrack');
+track.innerHTML=alumni.map(([n,w])=>`<li><b>${esc(n)}</b><span>${esc(w||' ')}</span></li>`).join('');
+const step=dir=>{const li=track.querySelector('li');if(!li)return;const w=li.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);
+  const end=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
+  if(dir>0&&end)track.scrollTo({left:0,behavior:'smooth'});else track.scrollBy({left:dir*w,behavior:'smooth'})};
+document.getElementById('alPrev').addEventListener('click',()=>step(-1));
+document.getElementById('alNext').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+let hold=false;const box=document.getElementById('alumni');
+['pointerenter','focusin'].forEach(ev=>box.addEventListener(ev,()=>hold=true));['pointerleave','focusout'].forEach(ev=>box.addEventListener(ev,()=>hold=false));
+if(!REDUCE)setInterval(()=>{if(!hold&&!document.hidden)step(1)},3200);
+}
+
+}
+</script>
+</body>
+</html>
