@@ -39,9 +39,9 @@ p{margin:0 0 14px;max-width:64ch}
 /* header */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.scrolled{border-color:var(--hair)}
-.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:76px}
-.mark{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:400;font-size:19px;letter-spacing:.01em}
-.mark svg{width:34px;height:34px}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:92px}
+.mark{display:flex;align-items:center;gap:14px;margin-right:auto;font-weight:400;font-size:clamp(26px,3vw,38px);letter-spacing:-.01em;line-height:1}
+.mark svg{width:clamp(44px,4.6vw,60px);height:clamp(44px,4.6vw,60px);flex:none}
 .nav{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
 .nav a{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 12px 8px;font-size:15px;font-weight:400;color:var(--mute);transition:color .25s}
 .nav a i{width:14px;height:6px;display:block;margin-bottom:3px;opacity:0;transform:translateY(5px) scale(.6);transition:.3s cubic-bezier(.2,.8,.2,1)}
@@ -51,16 +51,16 @@ header.scrolled{border-color:var(--hair)}
 
 /* landing */
 .intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(28px,5vh,64px);padding-bottom:clamp(24px,4vh,48px)}
-.intro h1{font-size:clamp(52px,7.4vw,100px);letter-spacing:-.035em}
+.intro h1.lead{font-size:clamp(30px,3.5vw,48px);line-height:1.14;letter-spacing:-.025em;max-width:22ch}
 .intro .lede{font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--mute);max-width:40ch;margin-top:22px}
-.intro .aff{font-size:15px;color:var(--mute);margin-top:18px}
+.intro .aff{font-size:clamp(18px,1.7vw,21px);font-weight:500;color:light-dark(#d08a00,#fdc700);margin-top:24px;max-width:34ch;line-height:1.4}
 .embryo{position:relative}
 .embryo .fig{position:relative;aspect-ratio:1;max-width:480px;margin:0 auto;cursor:crosshair}
 .embryo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .emb-ui{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin-top:6px;font-size:14px;color:var(--mute)}
-.emb-ui .stage{min-width:13em;text-align:center;color:var(--ink)}
-.emb-ui button{font:inherit;font-weight:400;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .3s}
-.emb-ui button:hover{border-color:var(--ink)}
+.emb-ui .stage{min-width:15em;text-align:center;color:var(--ink);font-size:15px}
+.emb-ui button{font:inherit;font-size:15px;font-weight:500;min-height:46px;padding:0 24px;border-radius:999px;border:0;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 6px 18px -8px var(--rose);transition:transform .25s,box-shadow .25s}
+.emb-ui button:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px var(--rose)}
 .key{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:var(--mute)}
 .key li{display:flex;align-items:center;gap:7px}.key i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -144,6 +144,7 @@ header.scrolled{border-color:var(--hair)}
 #contact h3{font-size:24px;margin-bottom:14px}
 #contact .sub{margin-bottom:20px}
 @media(max-width:600px){.roles li{grid-template-columns:minmax(0,1fr);gap:2px}}
+#newsList a{border-bottom:1px solid var(--hair);transition:border-color .25s}#newsList a:hover{border-color:var(--ink)}
 /* sections */
 section.band{padding:clamp(64px,10vw,128px) 0;border-bottom:1px solid var(--hair)}
 .theme{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding:40px 0;border-top:1px solid var(--hair)}
@@ -182,7 +183,7 @@ footer p{margin:0}
 @media(max-width:600px){.bar{padding-block:6px}.nav{width:100%;justify-content:space-between}.nav a{padding:10px 3px 6px;font-size:13.5px}
  .tile{padding:24px 14px;min-height:0}.sym{max-width:140px;margin-bottom:16px}.tile p{font-size:14.5px}
  .theme{grid-template-columns:minmax(0,1fr)}.theme .sym{max-width:130px}.list li{grid-template-columns:minmax(0,1fr);gap:2px}.join{grid-template-columns:minmax(0,1fr)}.pi{grid-template-columns:minmax(0,1fr)}.pi .pp{max-width:220px}}
-@media(max-width:430px){.nav li:last-child{display:none}}
+@media(max-width:430px){.nav{justify-content:flex-start;column-gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
 </style>
 </head>
@@ -201,7 +202,15 @@ footer p{margin:0}
 <header id="hdr">
  <div class="wrap bar">
   <a class="mark" href="#top" aria-label="Shariati Lab, home">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="13.5" r="4.5" fill="var(--rose)"/><circle cx="17.5" cy="14" r="3" fill="var(--teal)"/></svg>
+   <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M14.8 33.2 A13 13 0 1 1 30.5 35.3" fill="none" stroke="#c98a10" stroke-width="11.5" stroke-linecap="round"/>
+    <path d="M14.8 33.2 A13 13 0 1 1 30.5 35.3" fill="none" stroke="#fdc700" stroke-width="9" stroke-linecap="round"/>
+    <path d="M17 30 A9.5 9.5 0 1 1 30 31.5" fill="none" stroke="#fff3b0" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <path d="M14.8 33.2 L10.5 38.5" stroke="#fdc700" stroke-width="4.5" stroke-linecap="round"/>
+    <g fill="#7a5410" opacity=".55"><circle cx="13" cy="21" r="1.3"/><circle cx="18" cy="13.6" r="1.1"/><circle cx="26.5" cy="11.2" r="1.4"/><circle cx="34" cy="15" r="1"/><circle cx="37.2" cy="24" r="1.3"/></g>
+    <path d="M32.5 35.5 L37.5 41.5 M34 33.5 L41 36.5" stroke="#c98a10" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="37.8" cy="42" r="1.7" fill="#3b2a14"/><circle cx="41.5" cy="36.7" r="1.7" fill="#3b2a14"/>
+   </svg>
    Shariati Lab
   </a>
   <ul class="nav" id="nav"></ul>
@@ -211,8 +220,7 @@ footer p{margin:0}
 <main id="top">
  <div class="wrap intro">
   <div>
-   <h1>Shariati Lab</h1>
-   <p class="lede">We build embryos from stem cells and learn how cells keep time, read their genome and choose what to become.</p>
+   <h1 class="lead">We build embryo models from stem cells, program developmental systems, and learn how cells keep time, read their genome and choose what to become.</h1>
    <p class="aff">Department of Biomolecular Engineering, University of California, Santa Cruz</p>
   </div>
   <div class="embryo">
@@ -289,6 +297,7 @@ footer p{margin:0}
      <li><b>PhD rotations</b><span>We welcome rotation students who have been admitted to a UC Santa Cruz PhD program.</span></li>
      <li><b>Postdocs</b><span>Email Ali with a short note on your background and what interests you about our work.</span></li>
      <li><b>Undergraduates</b><span>Reach out if you have a strong desire to do research and can commit 10–15 hours a week.</span></li>
+     <li><b>International interns</b><span>International students are welcome to contact Ali about summer research through UCSC’s Global Engagement office.</span></li>
     </ul>
     <a class="cta" href="mailto:alish@ucsc.edu">Email Ali</a>
    </div>
@@ -300,12 +309,15 @@ footer p{margin:0}
    </div>
   </div>
  </section>
+ <section class="band" id="news">
+  <div class="wrap"><h2>News</h2><ul class="list" id="newsList"></ul></div>
+ </section>
 </main>
 
 <footer>
  <div class="wrap">
   <p>© Shariati Lab, UC Santa Cruz</p>
-  <p><a href="https://shariatilab.sites.ucsc.edu/archive/">Previous lab website</a> · <a href="#top">Back to top</a></p>
+  <p><a href="#top">Back to top</a></p>
  </div>
 </footer>
 
@@ -370,7 +382,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){open(e
 document.querySelectorAll('.theme,.course').forEach(el=>io.observe(el));
 
 /* top navigation: each link shows its own small mark on hover */
-const NAV=[["research","Research","var(--rose)"],["people","People","var(--ochre)"],["publications","Publications","var(--teal)"],["teaching","Teaching","var(--blue)"],["join","Join us","var(--rose)"]];
+const NAV=[["research","Research","var(--rose)"],["people","People","var(--ochre)"],["publications","Publications","var(--teal)"],["teaching","Teaching","var(--blue)"],["join","Join us","var(--rose)"],["news","News","var(--teal)"]];
 const marks=[
  c=>`<circle cx="7" cy="3" r="2.6" fill="${c}"/>`,
  c=>`<path d="M1 3 H13" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>`,
@@ -392,6 +404,13 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* content lists: edit these */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* NEWS — newest first: [date, text, optional link] */
+const news=[
+ ["Nov 2026","Our E2F1 study is out in The EMBO Journal: E2F1 restarts division in resting cells without opening up chromatin.","https://doi.org/10.1038/s44318-026-00936-4"],
+ ["","We're welcoming international interns for summer research on embryo models and biological timers."],
+ ["","Congratulations to Estefania Sánchez-Vásquez on her NIH K99 award!"],
+ ["","Welcome to Alexis Abigail Alburo, who joined the lab as a PhD student."]];
+document.getElementById('newsList').innerHTML=news.map(([d,t,u])=>`<li><time>${esc(d)}</time><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</b></li>`).join('');
 /* SELECTED PUBLICATIONS — one line each: [year, title, authors, journal, link] */
 const pubs=[
  ["2025","Self-organization of mouse embryonic stem cells into reproducible pre-gastrulation embryo models via CRISPRa programming","Lodewijk GA, Kozuki S, Han CJ, Topacio BR, Lee S, … Qi LS, Shariati SA","Cell Stem Cell","https://doi.org/10.1016/j.stem.2025.02.015"],
@@ -400,6 +419,7 @@ const pubs=[
  ["2025","Understanding human embryogenesis by building programmable stem cell-based models","Guiltinan C, Lodewijk GA, Kozuki S, Shariati SA","Trends in Cell Biology","https://doi.org/10.1016/j.tcb.2025.08.003"],
  ["2023","DeepSea is an efficient deep-learning model for single-cell segmentation and tracking in time-lapse microscopy","Zargari A, Lodewijk GA, Mashhadi N, … Brooks A, Hinck L, Shariati SA","Cell Reports Methods","https://doi.org/10.1016/j.crmeth.2023.100500"],
  ["2026","Direct mapping of CDK2 substrates in embryonic stem cells uncovers an AP-site repair mechanism via HMCES phosphorylation","Topacio BR, Esvald E-E, Tuvikene J, Langroudi L, … Kõivomägi M, Shariati SA","bioRxiv (preprint)","https://doi.org/10.64898/2026.05.18.726044"]];
+pubs.sort((a,b)=>b[0]-a[0]);
 document.getElementById('pubList').innerHTML=pubs.map(([y,t,a,j,u])=>`<li><span class="yr">${esc(y)}</span><span><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><span class="au">${esc(a)}</span><span class="j">${esc(j)}</span></span></li>`).join('');
 /* blastocyst: one drawing used in three places (hero, landing panel, research). Three cell types gather and sort; the pointer pushes them; scatter() starts over */
 const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
@@ -421,7 +441,7 @@ function Blasto(cv,{mini=false,stageEl=null,formed=false}={}){
   function layout(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=W*d;ctx.setTransform(d,0,0,d,0,0);R=W*(mini?.36:.34);cx=W/2;cy=W/2;
     if(formed&&!cells[0].x)for(const c of cells){const T=target(c,true);c.x=cx+T.x*R;c.y=cy+T.y*R}}
   function scatter(){for(const c of cells){const a=rnd()*6.283,r=(.35+rnd()*.65)*W*.5;c.x=cx+Math.cos(a)*r;c.y=cy+Math.sin(a)*r;c.vx=(rnd()-.5)*6;c.vy=(rnd()-.5)*6}t0=performance.now();if(REDUCE)draw(performance.now())}
-  const STAGES=[[.12,"Scattered stem cells"],[.42,"Cells find each other"],[.62,"Three lineages, mixed"],[1,"An embryo model takes shape"]];
+  const STAGES=[[.12,"Scattered stem cells"],[.42,"Cells find each other in the embryo"],[.62,"Three lineages, mixed"],[1,"An embryo model takes shape"]];
   function draw(now){
     if(!W)return;if(!C)colors();
     const t=REDUCE?1:Math.min(1,(now-t0)/DUR),pull=t<.12?0:Math.min(1,(t-.12)/.3),sorted=t>.62;
@@ -476,10 +496,10 @@ const people=[
  {photo:"carly",name:"Carly Guiltinan",role:"Postdoctoral fellow",c:"var(--rose)"},
  {photo:"estefania",name:"Estefania Sánchez-Vásquez",role:"Postdoctoral fellow",c:"var(--ochre)"},
  {photo:"lida",name:"Lida Langroudi",role:"Postdoctoral fellow",c:"var(--teal)"},
- {photo:"alexis",name:"Alexis Alburo",role:"PhD student, BME",c:"var(--ochre)"},
+ {photo:"alexis",name:"Alexis Abigail Alburo",role:"PhD student, BME",c:"var(--ochre)"},
  {photo:"seungho",name:"Seungho Lee",role:"PhD student, BME",c:"var(--blue)"},
- {photo:"ben",name:"Ben Topacio",role:"Visiting scholar",c:"var(--teal)"},
- {photo:"gerrald",name:"Gerrald Lodewijk",role:"Visiting scholar",c:"var(--rose)"},
+ {photo:"ben",name:"Ben Topacio",role:"PhD, visiting scholar",c:"var(--teal)"},
+ {photo:"gerrald",name:"Gerrald Lodewijk",role:"PhD, visiting scholar",c:"var(--rose)"},
  {photo:"abolfazl",name:"Abolfazl Zargari",role:"PhD, visiting scholar",c:"var(--blue)"},
  {photo:"alia",name:"Alia Azadi",role:"Undergraduate researcher, BME",c:"var(--blue)"},
  {photo:"ellison",name:"Ellison Lee",role:"Undergraduate researcher, BME",c:"var(--teal)"},
