@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shariatilab.github.io/sitemap.xml
