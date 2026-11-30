@@ -176,7 +176,7 @@ footer p{margin:0}
    <p class="aff">Department of Biomolecular Engineering, University of California, Santa Cruz</p>
   </div>
   <div class="embryo">
-   <div class="fig"><canvas id="emb" aria-label="Animation: stem cells of three types gather and sort themselves into a blastocyst. Move the pointer through it to scatter them."></canvas></div>
+   <div class="fig"><canvas id="emb" aria-label="Animation: stem cells of three types gather and sort themselves into an embryo model. Move the pointer through it to scatter them."></canvas></div>
    <div class="emb-ui"><span class="stage" id="stage" aria-live="polite">Scattered stem cells</span><button type="button" id="scatter">Scatter the cells</button></div>
    <ul class="key"><li style="--c:var(--rose)"><i></i>Trophectoderm</li><li style="--c:var(--teal)"><i></i>Epiblast</li><li style="--c:var(--ochre)"><i></i>Hypoblast</li></ul>
   </div>
@@ -187,20 +187,20 @@ footer p{margin:0}
   <div class="wrap"><h2>Research</h2><div id="themes"></div></div>
  </section>
 
- <section class="band" id="news">
-  <div class="wrap"><h2>News</h2><ul class="list" id="newsList"></ul><p class="note">Sample news items. Edit the list in the page script.</p></div>
- </section>
-
- <section class="band" id="publications">
-  <div class="wrap"><h2>Publications</h2><ul class="list" id="pubList"></ul><p class="note">Sample entries; check titles and add the full list or a Google Scholar link.</p></div>
- </section>
-
  <section class="band" id="people">
   <div class="wrap"><h2>People</h2><div class="pi" id="piRow"></div><div class="people" id="peopleGrid"></div><p class="note">Hover over a portrait, or tap it on a phone.</p>
    <div class="alumni" id="alumni" aria-label="Alumni">
     <div class="alHead"><h3>Alumni</h3><button type="button" id="alPrev" aria-label="Previous alumni">‹</button><button type="button" id="alNext" aria-label="Next alumni">›</button></div>
     <ul class="alTrack" id="alTrack" tabindex="0"></ul>
    </div></div>
+ </section>
+
+ <section class="band" id="publications">
+  <div class="wrap"><h2>Publications</h2><ul class="list" id="pubList"></ul><p class="note">Sample entries; check titles and add the full list or a Google Scholar link.</p></div>
+ </section>
+
+ <section class="band" id="news">
+  <div class="wrap"><h2>News</h2><ul class="list" id="newsList"></ul><p class="note">Sample news items. Edit the list in the page script.</p></div>
  </section>
 
  <section class="band" id="join">
@@ -228,9 +228,9 @@ footer p{margin:0}
 <script>
 {
 const T=[
- {id:"blastocyst",k:"Embryo models",name:"Blastocyst",c:"var(--rose)",rest:"r-blast",
-  short:"How stem cells build the first structure of the embryo.",
-  long:"We program human and mouse stem cells to assemble blastocyst-like structures, then use them to ask how the trophectoderm, epiblast and hypoblast find their places, and how the basement membrane sets up the body axis."},
+ {id:"blastocyst",k:"Learning by building",name:"Embryo models",c:"var(--rose)",rest:"r-blast",
+  short:"We build models of the embryo, and we learn by building.",
+  long:"We build models of the embryo from programmable human and mouse stem cells, and we learn by building. Making these structures lets us ask how the trophectoderm, epiblast and hypoblast find their places, and how the basement membrane sets up the body axis."},
  {id:"epigenome",k:"Tools",name:"Epigenome editing",c:"var(--blue)",rest:"r-epi",
   short:"Turning genes on and off without cutting DNA.",
   long:"We use CRISPR activation, interference and CRISPRd, which reversibly blocks transcription factor binding, to switch genes and regulatory elements on and off. This lets us program cell identity and test which connections between genes matter."},
@@ -285,7 +285,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){open(e
 document.querySelectorAll('.theme').forEach(el=>io.observe(el));
 
 /* top navigation: each link shows its own small mark on hover */
-const NAV=[["research","Research","var(--rose)"],["news","News","var(--blue)"],["publications","Publications","var(--teal)"],["people","People","var(--ochre)"],["join","Join us","var(--rose)"],["contact","Contact","var(--blue)"]];
+const NAV=[["research","Research","var(--rose)"],["people","People","var(--ochre)"],["publications","Publications","var(--teal)"],["news","News","var(--blue)"],["join","Join us","var(--rose)"],["contact","Contact","var(--blue)"]];
 const marks=[
  c=>`<circle cx="7" cy="3" r="2.6" fill="${c}"/>`,
  c=>`<path d="M1 3 H13" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>`,
@@ -337,7 +337,7 @@ function Blasto(cv,{mini=false,stageEl=null,formed=false}={}){
   function layout(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=W*d;ctx.setTransform(d,0,0,d,0,0);R=W*(mini?.36:.34);cx=W/2;cy=W/2;
     if(formed&&!cells[0].x)for(const c of cells){const T=target(c,true);c.x=cx+T.x*R;c.y=cy+T.y*R}}
   function scatter(){for(const c of cells){const a=rnd()*6.283,r=(.35+rnd()*.65)*W*.5;c.x=cx+Math.cos(a)*r;c.y=cy+Math.sin(a)*r;c.vx=(rnd()-.5)*6;c.vy=(rnd()-.5)*6}t0=performance.now();if(REDUCE)draw(performance.now())}
-  const STAGES=[[.12,"Scattered stem cells"],[.42,"Cells find each other"],[.62,"Three lineages, mixed"],[1,"Sorted into a blastocyst"]];
+  const STAGES=[[.12,"Scattered stem cells"],[.42,"Cells find each other"],[.62,"Three lineages, mixed"],[1,"An embryo model takes shape"]];
   function draw(now){
     if(!W)return;if(!C)colors();
     const t=REDUCE?1:Math.min(1,(now-t0)/DUR),pull=t<.12?0:Math.min(1,(t-.12)/.3),sorted=t>.62;
@@ -388,23 +388,24 @@ document.querySelectorAll('canvas.emb-mini').forEach(cv=>{
 /* PEOPLE — edit here. photo: file stem in img/people/ (leave "" to show initials). */
 const PI={photo:"ali",name:"Ali Shariati",role:"Principal investigator",c:"var(--rose)",bio:"Associate Professor of Biomolecular Engineering. Ali started the lab at UC Santa Cruz in 2019."};
 const people=[
- {photo:"gerrald",name:"Gerrald Lodewijk",role:"Postdoctoral fellow",c:"var(--rose)"},
- {photo:"lida",name:"Lida Langroudi",role:"Postdoctoral fellow",c:"var(--teal)"},
- {photo:"estefania",name:"Estefania Sánchez-Vásquez",role:"Postdoctoral fellow",c:"var(--ochre)"},
  {photo:"carly",name:"Carly Guiltinan",role:"Postdoctoral fellow",c:"var(--rose)"},
- {photo:"seungho",name:"Seungho Lee",role:"PhD student, BME",c:"var(--blue)"},
+ {photo:"estefania",name:"Estefania Sánchez-Vásquez",role:"Postdoctoral fellow",c:"var(--ochre)"},
+ {photo:"lida",name:"Lida Langroudi",role:"Postdoctoral fellow",c:"var(--teal)"},
  {photo:"alexis",name:"Alexis Alburo",role:"PhD student, BME",c:"var(--ochre)"},
- {photo:"",name:"Ben Topacio",role:"Visiting scholar",c:"var(--teal)"},
- {photo:"",name:"Abolfazl Zargari",role:"Visiting scholar",c:"var(--blue)"},
- {photo:"ellison",name:"Ellison Lee",role:"Undergraduate researcher, BME",c:"var(--teal)"},
+ {photo:"seungho",name:"Seungho Lee",role:"PhD student, BME",c:"var(--blue)"},
+ {photo:"ben",name:"Ben Topacio",role:"Visiting scholar",c:"var(--teal)"},
+ {photo:"gerrald",name:"Gerrald Lodewijk",role:"Visiting scholar",c:"var(--rose)"},
+ {photo:"abolfazl",name:"Abolfazl Zargari",role:"PhD, visiting scholar",c:"var(--blue)"},
  {photo:"alia",name:"Alia Azadi",role:"Undergraduate researcher, BME",c:"var(--blue)"},
+ {photo:"ellison",name:"Ellison Lee",role:"Undergraduate researcher, BME",c:"var(--teal)"},
  {photo:"amelia",name:"Amelia Sim",role:"Undergraduate researcher, MCD",c:"var(--blue)"},
- {photo:"",name:"Eliana Moreno",role:"Undergraduate researcher, BME",c:"var(--rose)"},
  {photo:"",name:"Avlyn Singer",role:"Undergraduate researcher, BME",c:"var(--ochre)"},
- {photo:"",name:"Sofia Naderi",role:"Undergraduate researcher, BME",c:"var(--teal)"}];
+ {photo:"",name:"Sofia Naderi",role:"Undergraduate researcher, BME",c:"var(--teal)"},
+ {photo:"",name:"Zoe Bellanca",role:"Undergraduate researcher",c:"var(--rose)"}
+];
 /* ALUMNI — add a line: ["Name","Where they went next"] (leave "" if unknown) */
 const alumni=[
- ["Sayaka Kozuki","PhD student, Caltech"],["Clara Han","Graduate student, UC San Diego"],["Sage Brill","Postbac, Fred Hutchinson Cancer Center"],
+ ["Eliana Moreno","Graduate school"],["Sayaka Kozuki","PhD student, Caltech"],["Clara Han","Graduate student, UC San Diego"],["Sage Brill","Postbac, Fred Hutchinson Cancer Center"],
  ["Megna Chalamala","Research specialist, UCSF"],["Silvart Arabian",""],["Znala Williams","PhD student, UCLA"],["Nathan Cook","PhD student, UC Davis"],
  ["Kimia Kashani","Dental school"],["Celine Neudorf","Graduate student, UC Santa Cruz"],["Rana Rahimi","Research associate, biotech"],
  ["Arshia Kapil","Graduate student, UC Santa Cruz"],["Jonah Pierce","Research associate, Arsenal Biotech"],["Lucy Suarez",""],
