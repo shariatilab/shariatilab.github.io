@@ -134,15 +134,16 @@ header.scrolled{border-color:var(--hair)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
 .addr{color:var(--mute);font-size:16px}
 .addr a{color:var(--ink);border-bottom:1px solid var(--hair)}
-.scene{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:10/7;background:#cfe0f3}
-.scene svg,.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.scene figcaption{position:absolute;left:16px;bottom:12px;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.scene .waves{animation:drift 7s ease-in-out infinite alternate}
-.scene .birds{animation:fly 12s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(-14px)}}@keyframes fly{to{transform:translate(-30px,-8px)}}
 @media(max-width:860px){.courses{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.course{grid-template-columns:minmax(0,1fr)}.course .sym{max-width:120px}}
 
+.roles{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--hair)}
+.roles li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.roles b{font-weight:400}.roles span{color:var(--mute);font-size:16px}
+#contact h3{font-size:24px;margin-bottom:14px}
+#contact .sub{margin-bottom:20px}
+@media(max-width:600px){.roles li{grid-template-columns:minmax(0,1fr);gap:2px}}
 /* sections */
 section.band{padding:clamp(64px,10vw,128px) 0;border-bottom:1px solid var(--hair)}
 .theme{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding:40px 0;border-top:1px solid var(--hair)}
@@ -242,7 +243,7 @@ footer p{margin:0}
  <section class="band" id="teaching">
   <div class="wrap">
    <h2>Teaching</h2>
-   <p class="sub">Ali teaches two courses in Biomolecular Engineering. Both are built on active learning: students work with real data, read primary papers and defend their own ideas.</p>
+   <p class="sub">Ali enjoys teaching students. He teaches two courses in Biomolecular Engineering, both built on active learning: students work with real data, read primary papers and defend their own ideas.</p>
    <div class="courses">
     <article class="course" style="--c:var(--blue)">
      <div class="sym" aria-hidden="true">
@@ -263,29 +264,14 @@ footer p{margin:0}
       </svg>
      </div>
      <div>
-      <span class="k">Winter quarter</span>
       <h3>Computational Biology Tools</h3>
       <p>How do we sequence genomes, compare genes across species, and read what RNA-seq, ATAC-seq and microscopy images tell us? Students learn the algorithms and tools behind these questions without needing a strong programming background, working hands-on with sequencing and imaging data on the campus computing cluster. They also learn to use AI assistants responsibly, checking every answer against the data and the biology.</p>
       <ul class="chips"><li>Sequence analysis</li><li>Genome browser</li><li>RNA-seq</li><li>ATAC-seq</li><li>Single-cell genomics</li><li>Image analysis</li><li>AI assistants</li></ul>
      </div>
     </article>
     <article class="course" style="--c:var(--rose)">
-     <div class="sym" aria-hidden="true">
-      <svg class="act" viewBox="0 0 120 120">
-       <ellipse class="dr" pathLength="1" cx="56" cy="78" rx="46" ry="18" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
-       <ellipse class="dr" pathLength="1" cx="56" cy="74" rx="46" ry="18" fill="none" stroke="var(--ink)" stroke-width=".8" opacity=".5"/>
-       <g class="colony"><circle class="pop" style="--i:2" cx="36" cy="76" r="5" fill="var(--rose)" opacity=".25" stroke="var(--rose)"/><circle class="pop" style="--i:3" cx="36" cy="76" r="1.8" fill="var(--rose)"/></g>
-       <g class="colony"><circle class="pop" style="--i:4" cx="58" cy="82" r="7" fill="var(--teal)" opacity=".25" stroke="var(--teal)"/><circle class="pop" style="--i:5" cx="55" cy="81" r="1.8" fill="var(--teal)"/><circle class="pop" style="--i:6" cx="61" cy="83" r="1.8" fill="var(--teal)"/></g>
-       <g class="colony"><circle class="pop" style="--i:7" cx="78" cy="74" r="5.5" fill="var(--ochre)" opacity=".25" stroke="var(--ochre)"/><circle class="pop" style="--i:8" cx="78" cy="74" r="1.8" fill="var(--ochre)"/></g>
-       <g class="mv" style="--to:translate(-14px,10px)">
-        <path d="M84 10 L96 22 L76 48 L72 50 L74 46 Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M88 14 L98 4" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
-        <circle class="drip" cx="72" cy="54" r="2" fill="var(--rose)"/>
-       </g>
-      </svg>
-     </div>
+     <div class="sym" aria-hidden="true"><canvas class="emb-mini" data-cycle="1"></canvas></div>
      <div>
-      <span class="k">Spring quarter</span>
       <h3>Stem Cell Engineering</h3>
       <p>From embryonic stem cells to organoids and embryo models: the biology of stem cells, and how engineers use them to model development and disease. Students explore genome editing, cell fate engineering and the ethics of stem cell therapies, then defend their own research proposal in a whiteboard chalk talk.</p>
       <ul class="chips"><li>Organoids</li><li>Embryo models</li><li>Self-organization</li><li>Cell fate engineering</li><li>Genome editing</li><li>Ethics</li></ul>
@@ -295,59 +281,23 @@ footer p{margin:0}
   </div>
  </section>
 
- <section class="band" id="join">
+<section class="band" id="join">
   <div class="wrap join">
    <div>
     <h2>Join us</h2>
-    <p>We welcome PhD students, postdocs and undergraduates who like to build things: embryo models, genetic tools and the imaging to watch them work. We also host international interns on our embryo and biological-timer projects.</p>
+    <ul class="roles">
+     <li><b>PhD rotations</b><span>We welcome rotation students who have been admitted to a UC Santa Cruz PhD program.</span></li>
+     <li><b>Postdocs</b><span>Email Ali with a short note on your background and what interests you about our work.</span></li>
+     <li><b>Undergraduates</b><span>Reach out if you have a strong desire to do research and can commit 10–15 hours a week.</span></li>
+    </ul>
+    <a class="cta" href="mailto:alish@ucsc.edu">Email Ali</a>
    </div>
-   <div>
-    <p>Send a short note about what you want to build, with your CV.</p>
-    <a class="cta" href="mailto:alish@ucsc.edu">Email the lab</a>
-    <p class="note">alish@ucsc.edu</p>
-   </div>
-  </div>
- </section>
- <section class="band contact" id="contact">
-  <div class="wrap cgrid">
-   <div>
-    <h2>Contact</h2>
+   <div id="contact">
+    <h3>Contact</h3>
     <p class="sub">UC Santa Cruz is a great place to do science: a vibrant life science community, nestled in redwood forests above the beautiful Pacific coast. It never disappoints.</p>
     <p class="addr">Shariati Lab<br>Department of Biomolecular Engineering<br>University of California, Santa Cruz<br>1156 High Street, Santa Cruz, CA 95064</p>
     <p class="addr"><a href="mailto:alish@ucsc.edu">alish@ucsc.edu</a></p>
    </div>
-   <figure class="scene">
-    <svg viewBox="0 0 800 560" role="img" aria-label="Illustration: redwood forest above the Santa Cruz coast, with a sea arch and the Pacific at sunset">
-     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f3"/><stop offset=".55" stop-color="#f6dbe1"/><stop offset="1" stop-color="#fbe8d4"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f94c9"/><stop offset="1" stop-color="#2f5d8f"/></linearGradient>
-      <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4e6" stop-opacity=".9"/><stop offset="1" stop-color="#fff4e6" stop-opacity="0"/></linearGradient>
-      <g id="rw"><path d="M0 0 L-5 22 L-3 22 L-9 48 L-5 48 L-13 80 L-8 80 L-17 118 L17 118 L8 80 L13 80 L5 48 L9 48 L3 22 L5 22 Z"/><rect x="-2.2" y="118" width="4.4" height="22"/></g>
-     </defs>
-     <rect width="800" height="560" fill="url(#sky)"/>
-     <circle cx="560" cy="300" r="46" fill="#fff1e2"/><circle cx="560" cy="300" r="78" fill="#fff1e2" opacity=".35"/>
-     <g fill="none" stroke="#7a6f86" stroke-width="2" stroke-linecap="round" opacity=".7" class="birds"><path d="M470 150 q8 -8 16 0 q8 -8 16 0"/><path d="M520 120 q6 -6 12 0 q6 -6 12 0"/><path d="M430 180 q5 -5 10 0 q5 -5 10 0"/></g>
-     <rect y="318" width="800" height="242" fill="url(#sea)"/>
-     <rect x="470" y="318" width="180" height="200" fill="url(#glow)" opacity=".55"/>
-     <g stroke="#e9f1fb" stroke-linecap="round" opacity=".55" class="waves">
-      <path d="M380 350 h60 M480 362 h90 M610 348 h50 M420 380 h70 M540 396 h110 M700 372 h50 M450 420 h80 M600 440 h120" stroke-width="2"/>
-      <path d="M360 470 h70 M520 486 h90 M660 470 h70 M420 520 h100" stroke-width="2.5" opacity=".7"/>
-     </g>
-     <path d="M548 384 L548 336 Q552 304 584 298 Q626 292 654 306 Q676 318 678 340 L678 384 L656 384 L656 360 Q652 340 632 338 Q608 338 602 362 L602 384 Z" fill="#76655a"/>
-     <path d="M552 330 Q560 306 588 302 Q626 296 652 310 Q668 318 672 330 Q640 314 600 316 Q570 318 552 330 Z" fill="#9a8576"/>
-     <path d="M548 384 L602 384 L602 372 Q575 378 548 372 Z M656 384 L678 384 L678 372 L656 374 Z" fill="#5a4b42" opacity=".6"/>
-     <path d="M540 388 h70 M650 388 h40" stroke="#e9f1fb" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-     <path d="M0 250 Q120 236 220 262 Q300 284 360 330 Q400 362 420 420 L430 560 L0 560 Z" fill="#2c5b4f"/>
-     <path d="M0 330 Q140 320 250 360 Q330 392 360 470 L370 560 L0 560 Z" fill="#244a41"/>
-     <g fill="#1f3f37"><use href="#rw" transform="translate(40 120) scale(1.5)"/><use href="#rw" transform="translate(95 150) scale(1.25)"/><use href="#rw" transform="translate(150 140) scale(1.4)"/><use href="#rw" transform="translate(205 175) scale(1.1)"/><use href="#rw" transform="translate(255 195) scale(1.05)"/><use href="#rw" transform="translate(300 232) scale(.85)"/></g>
-     <g fill="#173229"><use href="#rw" transform="translate(10 200) scale(1.9)"/><use href="#rw" transform="translate(70 230) scale(1.6)"/><use href="#rw" transform="translate(135 250) scale(1.55)"/><use href="#rw" transform="translate(200 280) scale(1.3)"/><use href="#rw" transform="translate(262 312) scale(1.1)"/></g>
-     <path d="M0 470 Q160 440 330 488 Q380 504 400 560 L0 560 Z" fill="#c9b86f"/>
-     <path d="M0 500 Q150 478 300 512 Q340 522 352 560 L0 560 Z" fill="#b3a35e"/>
-     <g stroke="#8f8247" stroke-width="1.4" stroke-linecap="round" opacity=".7"><path d="M40 520 l-3 -12 M60 528 l2 -14 M110 516 l-2 -10 M170 528 l3 -13 M230 522 l-2 -11 M280 532 l2 -12"/></g>
-    </svg>
-    <img src="img/santacruz.jpg" alt="UC Santa Cruz" onerror="this.remove()">
-    <figcaption>Redwoods meet the Pacific in Santa Cruz.</figcaption>
-   </figure>
   </div>
  </section>
 </main>
@@ -420,7 +370,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){open(e
 document.querySelectorAll('.theme,.course').forEach(el=>io.observe(el));
 
 /* top navigation: each link shows its own small mark on hover */
-const NAV=[["research","Research","var(--rose)"],["people","People","var(--ochre)"],["publications","Publications","var(--teal)"],["teaching","Teaching","var(--blue)"],["join","Join us","var(--rose)"],["contact","Contact","var(--blue)"]];
+const NAV=[["research","Research","var(--rose)"],["people","People","var(--ochre)"],["publications","Publications","var(--teal)"],["teaching","Teaching","var(--blue)"],["join","Join us","var(--rose)"]];
 const marks=[
  c=>`<circle cx="7" cy="3" r="2.6" fill="${c}"/>`,
  c=>`<path d="M1 3 H13" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>`,
@@ -514,7 +464,8 @@ const hero=Blasto(document.getElementById('emb'),{stageEl:document.getElementByI
 document.getElementById('scatter').addEventListener('click',()=>hero.scatter());
 // small panels: formed at rest; pointing at the panel scatters the cells and they rebuild
 document.querySelectorAll('canvas.emb-mini').forEach(cv=>{
-  const b=Blasto(cv,{mini:true,formed:true}),host=cv.closest('.tile,.theme');
+  const cyc=cv.dataset.cycle,b=Blasto(cv,{mini:true,formed:!cyc}),host=cv.closest('.tile,.theme,.course');
+  if(cyc&&!REDUCE){let seen=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;b.scatter()}}).observe(cv);setInterval(()=>{if(!document.hidden)b.scatter()},9000)}
   let last=0;const go=()=>{const n=performance.now();if(n-last>1500){last=n;b.scatter()}};
   host.addEventListener('pointerenter',go);cv.addEventListener('click',e=>{e.preventDefault();b.scatter()});
 });
@@ -535,7 +486,8 @@ const people=[
  {photo:"amelia",name:"Amelia Sim",role:"Undergraduate researcher, MCD",c:"var(--blue)"},
  {photo:"avlyn",name:"Avlyn Singer",role:"Undergraduate researcher, BME",c:"var(--ochre)"},
  {photo:"sofia",name:"Sofia Naderi",role:"Undergraduate researcher, BME",c:"var(--teal)"},
- {photo:"",name:"Zoe Bellanca",role:"Undergraduate researcher",c:"var(--rose)"}
+ {photo:"",name:"Zoe Bellanca",role:"Undergraduate researcher",c:"var(--rose)"},
+ {photo:"",name:"Emile Thibault",role:"Undergraduate researcher",c:"var(--ochre)"}
 ];
 /* ALUMNI — add a line: ["Name","Where they went next"] (leave "" if unknown) */
 const alumni=[
