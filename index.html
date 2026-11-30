@@ -223,7 +223,7 @@ footer p{margin:0}
  <div class="wrap"><nav class="index" id="index" aria-label="Research themes"></nav></div>
 
  <section class="band" id="research">
-  <div class="wrap"><h2>Research</h2><div id="themes"></div></div>
+  <div class="wrap"><h2>Research</h2><p class="sub">Our tools are CRISPR-based (epi)genome editing, stem cell–based embryo models, and quantitative live imaging: we follow single cells for days under the microscope and measure them with deep-learning software built in the lab, such as DeepSea.</p><div id="themes"></div></div>
  </section>
 
  <section class="band" id="people">
@@ -448,6 +448,7 @@ const pubs=[
  ["2026","E2F1 induces a G0-G1 reentry transcriptional program without changing chromatin accessibility","Lodewijk GA, Topacio BR, Lee S, … Rubin SM, Shariati SA","The EMBO Journal","https://doi.org/10.1038/s44318-026-00936-4"],
  ["2019","Reversible disruption of specific transcription factor–DNA interactions using CRISPR/Cas9","Shariati SA, Dominguez A, Xie S, Wernig M, Qi LS, Skotheim JM","Molecular Cell","https://doi.org/10.1016/j.molcel.2019.04.011"],
  ["2025","Understanding human embryogenesis by building programmable stem cell-based models","Guiltinan C, Lodewijk GA, Kozuki S, Shariati SA","Trends in Cell Biology","https://doi.org/10.1016/j.tcb.2025.08.003"],
+ ["2023","DeepSea is an efficient deep-learning model for single-cell segmentation and tracking in time-lapse microscopy","Zargari A, Lodewijk GA, Mashhadi N, … Brooks A, Hinck L, Shariati SA","Cell Reports Methods","https://doi.org/10.1016/j.crmeth.2023.100500"],
  ["2026","Direct mapping of CDK2 substrates in embryonic stem cells uncovers an AP-site repair mechanism via HMCES phosphorylation","Topacio BR, Esvald E-E, Tuvikene J, Langroudi L, … Kõivomägi M, Shariati SA","bioRxiv (preprint)","https://doi.org/10.64898/2026.05.18.726044"]];
 document.getElementById('pubList').innerHTML=pubs.map(([y,t,a,j,u])=>`<li><span class="yr">${esc(y)}</span><span><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><span class="au">${esc(a)}</span><span class="j">${esc(j)}</span></span></li>`).join('');
 /* blastocyst: one drawing used in three places (hero, landing panel, research). Three cell types gather and sort; the pointer pushes them; scatter() starts over */
