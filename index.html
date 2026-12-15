@@ -40,6 +40,12 @@ h2{font-size:clamp(32px,4vw,46px);margin-bottom:36px}
 h3{font-size:24px;font-weight:400}
 p{margin:0 0 14px;max-width:64ch}
 
+/* recruiting note under the lab name */
+.hiring{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(18px,3vh,28px);padding:8px 16px;border-radius:999px;background:var(--tint);border:1px solid var(--hair);font-size:15px;color:var(--ink);transition:border-color .25s}
+.hiring:hover{border-color:var(--teal)}
+.hiring i{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.hiring u{text-decoration:none;color:var(--teal);font-weight:500}
+
 /* header */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.scrolled{border-color:var(--hair)}
@@ -248,6 +254,7 @@ footer p{margin:0}
 </header>
 
 <main id="top">
+ <div class="wrap"><a class="hiring" href="https://thenode.biologists.com/jobs/postdoctoral-position-programming-development-and-developmental-tempo/" target="_blank" rel="noopener"><i aria-hidden="true"></i>We are recruiting a postdoc</a></div>
  <div class="wrap intro">
   <div>
    <h1 class="lead">We build embryo models from stem cells, program developmental systems, and learn how cells keep time, read their genome and choose what to become. We learn by building!</h1>
